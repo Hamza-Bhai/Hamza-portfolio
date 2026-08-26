@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 
 export default function ContactSection() {
 	return (
-		<section className="py-20 px-4">
+		<section id="contact" className="py-20 px-4">
 			<div className="max-w-4xl mx-auto text-center">
 				<motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="space-y-8">
 					<h2 className="text-3xl font-bold">Let&apos;s Build Something Amazing</h2>
 					<p className="text-gray-400 max-w-2xl mx-auto">
-						Looking for a full-stack developer who can architect and implement complete solutions? Let&apos;s discuss your project.
+						Looking for a Full Stack Software Engineer who can architect and implement complete solutions? Let&apos;s discuss your project.
 					</p>
 
 					{/* Location */}
@@ -26,10 +26,25 @@ export default function ContactSection() {
 						<span>Karachi, Pakistan</span>
 					</div>
 
+					{/* Phone */}
+					<div className="flex items-center justify-center gap-2 text-gray-400">
+						<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								strokeWidth="2"
+								d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+							/>
+						</svg>
+						<a href="tel:+923134714093" className="hover:text-white transition-colors">
+							0313 4714093
+						</a>
+					</div>
+
 					{/* Contact Buttons */}
 					<div className="flex flex-col sm:flex-row justify-center gap-4">
 						<a
-							href="mailto:hamzapervaiz276@gmail.com"
+							href="mailto:Hamzapervaiz276@gmail.com"
 							className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg font-medium hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
 						>
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -40,8 +55,8 @@ export default function ContactSection() {
 						</a>
 						<a
 							href="/Hamza-Resume.pdf"
-							download
 							target="_blank"
+							rel="noopener noreferrer"
 							className="px-8 py-3 bg-black border border-gray-800 rounded-lg font-medium hover:bg-gray-900 transition-colors inline-flex items-center justify-center gap-2"
 						>
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -69,7 +84,7 @@ export default function ContactSection() {
 							</svg>
 						</a>
 						<a
-							href="https://www.linkedin.com/in/hamza-pervaiz-529308185/"
+							href="https://www.linkedin.com/in/hamzapervaiz-dev"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded-lg"

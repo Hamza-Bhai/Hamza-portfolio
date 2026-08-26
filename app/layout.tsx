@@ -13,17 +13,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: 'Hamza Pervaiz - Full-Stack Developer',
+	metadataBase: new URL('https://hamza-portfolio-blue.vercel.app'),
+	title: 'Hamza Pervaiz - Full Stack Software Engineer',
 	description:
-		'Welcome to my portfolio! I am a passionate full-stack developer who bridges the gap between frontend and backend development. Specializing in creating complete web solutions, from beautiful user interfaces to robust server architectures.',
+		'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions. Proven track record of building production apps serving 50K+ users and delivering custom Odoo modules that automate business workflows.',
 	keywords: [
-		'Full-Stack Developer',
+		'Full Stack Software Engineer',
 		'Software Engineer',
 		'Frontend Development',
 		'Backend Development',
 		'React',
 		'Next.js',
+		'Angular',
+		'React Native',
 		'Node.js',
+		'Python',
+		'Odoo',
+		'Enterprise ERP',
 		'TypeScript',
 		'Database Design',
 		'API Development',
@@ -36,30 +42,29 @@ export const metadata: Metadata = {
 	authors: [{ name: 'Hamza Pervaiz' }],
 	creator: 'Hamza Pervaiz',
 	openGraph: {
-		title: 'Hamza Pervaiz - Full-Stack Developer Portfolio',
+		title: 'Hamza Pervaiz - Full Stack Software Engineer Portfolio',
 		description:
-			'Passionate full-stack developer creating complete web solutions. Explore my projects and technical expertise across the entire development stack.',
+			'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions. Explore my projects and technical expertise across the entire development stack.',
 		url: 'https://hamza-portfolio-blue.vercel.app/',
 		siteName: 'Hamza Pervaiz - Portfolio',
 		images: [
 			{
-				url: '/og-image.jpg',
+				url: '/og-image.png',
 				width: 1200,
 				height: 630,
-				alt: 'Hamza Pervaiz - Full-Stack Developer Portfolio',
+				alt: 'Hamza Pervaiz - Full Stack Software Engineer Portfolio',
 			},
 		],
 		locale: 'en_US',
 		type: 'website',
 	},
-	// twitter: {
-	// 	card: 'summary_large_image',
-	// 	title: 'Hamza Pervaiz - Full-Stack Developer',
-	// 	description:
-	// 		'Passionate full-stack developer creating complete web solutions. Explore my projects and technical expertise across the entire development stack.',
-	// 	creator: '@yourusername',
-	// 	images: ['/og-image.jpg'],
-	// },
+	twitter: {
+		card: 'summary_large_image',
+		title: 'Hamza Pervaiz - Full Stack Software Engineer',
+		description:
+			'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions.',
+		images: ['/og-image.png'],
+	},
 	robots: {
 		index: true,
 		follow: true,

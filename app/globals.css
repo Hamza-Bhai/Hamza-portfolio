@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+	scroll-behavior: smooth;
+}
+
+section[id] {
+	scroll-margin-top: 4rem;
+}
+
 body {
 	background-color: #000;
 }
