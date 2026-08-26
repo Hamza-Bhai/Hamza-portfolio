@@ -37,7 +37,6 @@ export default function HeroSection() {
 						<span className="px-3 md:px-4 py-1.5 md:py-2 bg-purple-500/10 rounded-full text-purple-300 text-xs md:text-sm">Odoo (Custom Development)</span>
 					</div>
 				</motion.div>
-
 				{/* Interactive System Architecture */}
 				<div className="w-full max-w-5xl mx-auto relative px-2 md:px-4">
 					<motion.div
