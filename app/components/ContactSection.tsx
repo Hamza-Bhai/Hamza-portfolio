@@ -23,7 +23,46 @@ export default function ContactSection() {
 		setStatus('loading');
 		setErrorMessage('');
 
+		const intentLabel =
+			intent === 'project'
+				? 'New Project / Freelance Inquiry'
+				: intent === 'hire'
+				? 'Job Opportunity / Hiring Inquiry'
+				: 'General Consulting Inquiry';
+
+		const clientKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
 		try {
+			// If client key is available, submit directly from browser (bypasses serverless Cloudflare challenges)
+			if (clientKey) {
+				const response = await fetch('https://api.web3forms.com/submit', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						Accept: 'application/json',
+					},
+					body: JSON.stringify({
+						access_key: clientKey.trim(),
+						name: name.trim(),
+						email: email.trim(),
+						subject: `[Portfolio Inquiry] ${intentLabel} from ${name.trim()}`,
+						from_name: `${name.trim()} (Portfolio)`,
+						message: `Inquiry Type: ${intentLabel}\nName: ${name.trim()}\nEmail: ${email.trim()}\n\nProject / Job Details:\n${details.trim()}`,
+					}),
+				});
+
+				const resultData = await response.json();
+
+				if (response.ok && resultData.success) {
+					setStatus('success');
+					setName('');
+					setEmail('');
+					setDetails('');
+					return;
+				}
+			}
+
+			// Next.js API route fallback
 			const res = await fetch('/api/contact', {
 				method: 'POST',
 				headers: {
@@ -46,7 +85,7 @@ export default function ContactSection() {
 				setDetails('');
 			} else {
 				setStatus('error');
-				setErrorMessage(data.error || 'Something went wrong. Please try again or email directly.');
+				setErrorMessage(data.error || 'Something went wrong. Please try again or reach out directly.');
 			}
 		} catch (err) {
 			console.error('Contact form submit error:', err);
