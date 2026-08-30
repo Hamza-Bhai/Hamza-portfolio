@@ -4,41 +4,53 @@ import { motion } from 'framer-motion';
 
 const certifications = [
 	{
-		title: 'Full Stack Web Developer',
-		issuer: 'UIT (PANA CLOUD)',
+		title: 'Full Stack Web Developer Certification',
+		issuer: 'UIT (Pana Cloud)',
 		year: '2019',
+		description:
+			'Comprehensive training in full-stack architecture, JavaScript, modern web application development, and cloud-native fundamentals.',
 	},
 ];
 
 export default function CertificationsSection() {
 	return (
-		<section id="certifications" className="py-20 px-4">
+		<section id="certifications" className="py-16 md:py-20 px-4 sm:px-6">
 			<div className="max-w-4xl mx-auto">
-				<motion.h2
-					initial={{ opacity: 0 }}
-					whileInView={{ opacity: 1 }}
+				<motion.div
+					initial={{ opacity: 0, y: 15 }}
+					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
-					className="text-3xl font-bold mb-16 text-center"
+					transition={{ duration: 0.4 }}
+					className="text-center max-w-2xl mx-auto mb-10"
 				>
-					Certifications
-				</motion.h2>
+					<h2 className="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2">
+						Credentials
+					</h2>
+					<h3 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+						Certifications
+					</h3>
+				</motion.div>
 
-				<div className="space-y-6">
+				<div className="space-y-4">
 					{certifications.map((cert) => (
 						<motion.div
 							key={cert.title}
-							initial={{ opacity: 0, y: 20 }}
+							initial={{ opacity: 0, y: 15 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true }}
-							className="bg-gray-900/50 rounded-xl border border-gray-800 p-6 md:p-8 border-l-4 border-teal-500/30"
+							transition={{ duration: 0.35 }}
+							className="bg-gray-900/50 rounded-xl border border-gray-800 p-6 md:p-7 border-l-4 border-l-teal-500 hover:border-gray-700 transition-colors"
 						>
-							<div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1">
+							<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
 								<div>
-									<h3 className="text-xl font-bold text-teal-400">{cert.title}</h3>
-									<p className="text-white font-medium">{cert.issuer}</p>
+									<h4 className="text-lg font-bold text-teal-400">{cert.title}</h4>
+									<p className="text-white font-medium text-sm mt-0.5">{cert.issuer}</p>
 								</div>
-								<span className="text-sm text-gray-500 whitespace-nowrap">{cert.year}</span>
+								<span className="text-xs sm:text-sm text-gray-400 font-mono">{cert.year}</span>
 							</div>
+							<p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+								{cert.description}
+							</p>
 						</motion.div>
 					))}
 				</div>

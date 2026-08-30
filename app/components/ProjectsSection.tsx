@@ -1,375 +1,446 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation'
+import { useState } from 'react';
+
+type ProjectCategory = 'all' | 'professional' | 'freelance' | 'personal';
+
+interface ProjectLink {
+	label: string;
+	url: string;
+}
+
+interface Project {
+	id: string;
+	title: string;
+	category: 'professional' | 'freelance' | 'personal';
+	categoryLabel: string;
+	badgeColor: string;
+	image: string;
+	link?: string;
+	linkText?: string;
+	links?: ProjectLink[];
+	isCaseStudy?: boolean;
+	challenge?: string;
+	whatIBuilt: string;
+	roleContribution?: string;
+	resultImpact: string;
+	techStack: {
+		frontend?: string[];
+		backend?: string[];
+		enterpriseOrOther?: string[];
+	};
+}
+
+const projects: Project[] = [
+	{
+		id: 'tms-fleet',
+		title: 'TMS — Truck Management System & Driver App',
+		category: 'professional',
+		categoryLabel: 'Professional — InfraNext',
+		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+		image: '/laptop.jpg',
+		link: 'https://app.infratms.com/sign-in',
+		linkText: 'Visit Live TMS Portal',
+		isCaseStudy: true,
+		challenge:
+			'Logistics dispatchers and drivers suffered from fragmented communication, manual paper trip logs, and a lack of real-time operational status updates during freight operations.',
+		whatIBuilt:
+			'Architected a Next.js dispatching and fleet management web application with telemetry dashboards, and built a dedicated React Native Android Driver mobile application from scratch for real-time trip execution.',
+		roleContribution:
+			'Full Stack Engineer leading the web frontend architecture, dispatch dashboards, and the React Native driver app, while integrating with backend REST APIs.',
+		resultImpact:
+			'Delivered end-to-end trip status visibility, paperless driver workflows, and synchronized field operations with live dispatch dashboards.',
+		techStack: {
+			frontend: ['Next.js', 'React.js', 'Tailwind CSS', 'TypeScript'],
+			backend: ['Node.js', 'RESTful APIs', 'Real-time sync'],
+			enterpriseOrOther: ['React Native (Android)', 'Fleet Telemetry', 'Role-based Access'],
+		},
+	},
+	{
+		id: 'trex-odoo',
+		title: 'T-Rex WaterTrucks — Enterprise eCommerce & Odoo ERP',
+		category: 'professional',
+		categoryLabel: 'Professional — InfraNext',
+		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+		image: '/trex.png',
+		link: 'https://www.trexwatertrucks.com.au/',
+		linkText: 'Visit Live Platform',
+		isCaseStudy: true,
+		challenge:
+			'Australian water truck enterprise required a unified online storefront tied directly to back-office Odoo ERP with customized payment processing and automated invoicing workflows.',
+		whatIBuilt:
+			'Developed an enterprise eCommerce platform on Odoo.sh, authoring 3 custom Python modules: Viva Wallet payment gateway integration, dynamic Instagram post fetcher, and an automated invoice generator.',
+		roleContribution:
+			'Full Stack Engineer responsible for Odoo.sh eCommerce deployment, custom Python module engineering, ERP workflow customization, and payment integration.',
+		resultImpact:
+			'Automated the entire order-to-invoice lifecycle, enabled seamless online customer payments, and embedded live social proof directly into the storefront.',
+		techStack: {
+			frontend: ['Odoo eCommerce', 'XML Views', 'Custom QWeb Templates'],
+			backend: ['Python', 'PostgreSQL', 'Odoo.sh Environment'],
+			enterpriseOrOther: ['Viva Wallet Provider', 'Automated Invoicing', 'Instagram Module'],
+		},
+	},
+	{
+		id: 'bynext-love2laundry',
+		title: 'ByNext & Love2Laundry — Multi-City Platform Ecosystem',
+		category: 'professional',
+		categoryLabel: 'Professional — Brandigo',
+		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+		image: '/bynext.png',
+		links: [
+			{ label: 'Visit ByNext Portal', url: 'https://bynext.co/' },
+			{ label: 'Visit Order.Love2Laundry', url: 'https://order.love2laundry.com/' },
+		],
+		isCaseStudy: true,
+		challenge:
+			'Legacy laundry ordering systems faced high checkout friction and performance bottlenecks when handling multi-city laundry and dry-cleaning services across US and UK markets.',
+		whatIBuilt:
+			'Re-engineered frontend architecture for the dual-platform laundry ecosystem: built the customer ordering platform (order.love2laundry.com) using Next.js and the service portal using Angular.',
+		roleContribution:
+			'Lead Frontend Developer heading frontend architecture, state management with Redux Toolkit, REST API integrations, performance tuning, and mentoring junior developers.',
+		resultImpact:
+			'Boosted web performance by 40% through code-splitting, lazy loading, and optimized state management; supported platforms serving 50K+ active users.',
+		techStack: {
+			frontend: ['Next.js', 'Angular', 'Redux Toolkit', 'Tailwind CSS'],
+			backend: ['RESTful APIs', 'Axios Client', 'Firebase Auth'],
+			enterpriseOrOther: ['Smartlook Analytics', 'Google Analytics', 'Freshchat Integration'],
+		},
+	},
+	{
+		id: 'videogen',
+		title: 'VideoGen — AI Video Factory',
+		category: 'personal',
+		categoryLabel: 'Personal / Full-Stack Product',
+		badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+		image: '/videogen.png',
+		isCaseStudy: true,
+		challenge:
+			'Creating high-retention short-form video content manually required jumping between separate tools for scriptwriting, image generation, voiceover synthesis, and video editing.',
+		whatIBuilt:
+			'Engineered an automated end-to-end video factory: React 18 & Zustand frontend communicating with a Python FastAPI backend that renders MP4s via FFmpeg with synchronized karaoke captions, transitions, and Edge TTS narration.',
+		roleContribution:
+			'Sole creator & architect — built the frontend UI, FastAPI backend orchestrator, AI prompt pipeline, and the FFmpeg media rendering engine.',
+		resultImpact:
+			'Automated full-scale short-form video production from text prompt to rendered MP4 with synchronized subtitles in just minutes.',
+		techStack: {
+			frontend: ['React 18', 'Zustand', 'Tailwind CSS v4', 'Axios'],
+			backend: ['Python (FastAPI)', 'FFmpeg Media Engine', 'Playwright'],
+			enterpriseOrOther: ['Edge TTS / Kokoro TTS', 'AI Generation Pipeline', 'Karaoke Subtitles'],
+		},
+	},
+	{
+		id: 'wireframe-to-code',
+		title: 'WireframeToCode — AI Wireframe-to-Code Converter',
+		category: 'personal',
+		categoryLabel: 'Personal / AI Tool',
+		badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+		image: '/wireframe.png',
+		link: 'https://wireframe-to-code-zeta.vercel.app/',
+		linkText: 'Try Live App',
+		challenge:
+			'Converting UI mockups and whiteboard wireframe sketches into clean React markup requires tedious manual boilerplate coding.',
+		whatIBuilt:
+			'An AI-powered web tool built with Next.js 15 App Router that takes wireframe screenshots and produces production-ready React (JSX) and Tailwind CSS components.',
+		roleContribution:
+			'Sole architect — integrated Next.js 15, NeonDB with Drizzle ORM, Cloudinary image upload, and OpenRouter AI vision models.',
+		resultImpact:
+			'Significantly cuts UI setup time by generating structured, styled React components directly from visual wireframes.',
+		techStack: {
+			frontend: ['Next.js 15 (App Router)', 'React.js', 'Tailwind CSS', 'Cloudinary'],
+			backend: ['Node.js', 'NeonDB (PostgreSQL)', 'Drizzle ORM'],
+			enterpriseOrOther: ['OpenRouter AI Models', 'CodeSandbox Integration'],
+		},
+	},
+	{
+		id: 'resumetry',
+		title: 'Resumetry — Real-Time Resume Builder',
+		category: 'personal',
+		categoryLabel: 'Personal / Full-Stack SaaS',
+		badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+		image: '/resumetry-buildet.png',
+		link: 'https://resumetry-fe-next15.vercel.app/',
+		linkText: 'View Live Builder',
+		challenge:
+			'Traditional resume builders are often rigid, slow, and lack instant visual feedback or modern schema-driven validation.',
+		whatIBuilt:
+			'A full-stack resume builder allowing users to create professional, ATS-optimized resumes with real-time live preview, modular section editing, and Cloudinary asset management.',
+		roleContribution:
+			'Sole creator — built the Next.js frontend with TanStack Query and Zustand, and implemented the Node.js/Express backend with MongoDB and Zod validation.',
+		resultImpact:
+			'Delivered an intuitive, responsive resume creation tool with instant client-side preview and reliable schema validation.',
+		techStack: {
+			frontend: ['Next.js', 'React Query', 'Zustand', 'Tailwind CSS'],
+			backend: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose'],
+			enterpriseOrOther: ['Zod Schema Validation', 'Cloudinary Media'],
+		},
+	},
+	{
+		id: 'offersjustforme',
+		title: 'OffersJustForMe — Deals & Coupon Platform',
+		category: 'professional',
+		categoryLabel: 'Professional — Client Project',
+		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+		image: '/offersjustforme.png',
+		link: 'https://offersjustforme.netlify.app/',
+		linkText: 'View Live Site',
+		challenge:
+			'High-volume affiliate marketing platform needed high-speed page loading for SEO deal rankings combined with a private management panel and dynamic blog publishing.',
+		whatIBuilt:
+			'Built the consumer deals platform using Next.js 13 Server-Side Rendering (SSR), created a dedicated React.js admin portal, and integrated a Laravel 7 backend with a WordPress blog via GraphQL.',
+		roleContribution:
+			'Full Stack Engineer responsible for Next.js SSR implementation, React admin dashboard, and GraphQL blog integration.',
+		resultImpact:
+			'Achieved rapid 300ms average API response times and SEO-ready server-rendered deal discovery pages.',
+		techStack: {
+			frontend: ['Next.js (SSR)', 'React.js Admin Panel', 'Tailwind CSS'],
+			backend: ['Laravel 7 (APIs)', 'MySQL Database', 'GraphQL APIs'],
+			enterpriseOrOther: ['WordPress Headless Blog', 'High-speed API caching'],
+		},
+	},
+	{
+		id: 'wdc-agency',
+		title: 'WDC — Website Design Company Showcase',
+		category: 'freelance',
+		categoryLabel: 'Freelance Project',
+		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		image: '/wdc.png',
+		link: 'https://wdc123.netlify.app/',
+		linkText: 'Visit Live Site',
+		challenge:
+			'A digital web agency required a clean, modern, and animated portfolio website to showcase their service tiers and attract international clients.',
+		whatIBuilt:
+			'Designed and developed a responsive, lightweight marketing website featuring interactive components, service breakdowns, and lead capture touchpoints.',
+		roleContribution:
+			'Freelance Frontend Developer & UI Designer — delivered complete design, code, responsive layout, and cross-browser testing.',
+		resultImpact:
+			'Delivered an interactive, high-performance agency website that elevated brand credibility and client inquiries.',
+		techStack: {
+			frontend: ['HTML5', 'CSS3 / Modern Layouts', 'Vanilla JavaScript'],
+			backend: ['Static hosting / Netlify deployment'],
+			enterpriseOrOther: ['Micro-animations', 'Cross-browser compatibility'],
+		},
+	},
+];
+
 export default function ProjectsSection() {
-	const router = useRouter()
+	const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
+
+	const filteredProjects = projects.filter((project) => {
+		if (activeFilter === 'all') return true;
+		return project.category === activeFilter;
+	});
+
 	return (
-		<section id="projects" className="py-20 px-4">
+		<section id="projects" className="py-16 md:py-20 px-4 sm:px-6">
 			<div className="max-w-6xl mx-auto">
-				<motion.h1 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-5xl font-bold mb-16 text-center">
-					Projects
-				</motion.h1>
+				{/* Section Header */}
+				<motion.div
+					initial={{ opacity: 0, y: 15 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.4 }}
+					className="text-center max-w-2xl mx-auto mb-10"
+				>
+					<h2 className="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2">
+						Featured Work & Case Studies
+					</h2>
+					<h3 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+						Projects & Proven Results
+					</h3>
+					<p className="text-gray-400 text-sm sm:text-base">
+						A curated selection of enterprise platforms, SaaS products, mobile applications, and custom business automation tools.
+					</p>
+				</motion.div>
 
-				<div className="space-y-16">
-					{/* T-Rex WaterTrucks - Enterprise eCommerce Platform (Odoo) */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">T-Rex WaterTrucks - Enterprise eCommerce Platform (Odoo)</h3>
-										<p className="text-gray-400">
-											Built an enterprise eCommerce platform on Odoo for T-Rex WaterTrucks (Australia), including 3 custom modules: Instagram Post Fetcher, Viva Wallet Payment Provider, and an automated Invoice Generator.
-										</p>
-									</div>
+				{/* Filter Tabs */}
+				<div className="flex flex-wrap justify-center items-center gap-2 mb-12">
+					{[
+						{ key: 'all', label: 'All Projects' },
+						{ key: 'professional', label: 'Professional Work' },
+						{ key: 'freelance', label: 'Freelance' },
+						{ key: 'personal', label: 'Personal & SaaS Products' },
+					].map((tab) => {
+						const isSelected = activeFilter === tab.key;
+						return (
+							<button
+								key={tab.key}
+								onClick={() => setActiveFilter(tab.key as ProjectCategory)}
+								className={`px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+									isSelected
+										? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+										: 'bg-gray-900/80 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800'
+								}`}
+							>
+								{tab.label}
+							</button>
+						);
+					})}
+				</div>
 
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Platform</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Odoo.sh</li>
-												<li>• Enterprise ERP</li>
-												<li>• eCommerce</li>
-											</ul>
-										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Custom Modules</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Instagram Post Fetcher</li>
-												<li>• Viva Wallet Payment Provider</li>
-												<li>• Automated Invoice Generator</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/trex.png" alt="T-Rex WaterTrucks" width={500} height={200} onClick={() => { router.push('https://www.trexwatertrucks.com.au/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/*  order.love2laundry.com */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">Order.love2laundry - Laundry Order Management System</h3>
-										<p className="text-gray-400">
-											Order.love2laundry is a laundry order management system that allows users to place orders, track their status, and manage deliveries in real time.
-										</p>
-									</div>
+				{/* Projects Grid */}
+				<div className="space-y-12">
+					<AnimatePresence mode="popLayout">
+						{filteredProjects.map((project) => (
+							<motion.article
+								key={project.id}
+								layout
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, scale: 0.95 }}
+								transition={{ duration: 0.35 }}
+								className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800/90 hover:border-gray-700 transition-colors"
+							>
+								<div className="p-6 sm:p-8">
+									<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+										{/* Left Content Area (7 cols on lg) */}
+										<div className="lg:col-span-7 space-y-5">
+											{/* Top Category Badge */}
+											<div className="flex items-center gap-2">
+												<span className={`text-xs font-medium px-2.5 py-0.5 rounded border ${project.badgeColor}`}>
+													{project.categoryLabel}
+												</span>
+												{project.isCaseStudy && (
+													<span className="text-[11px] font-semibold text-gray-400 bg-gray-800/80 px-2 py-0.5 rounded">
+														Case Study Format
+													</span>
+												)}
+											</div>
 
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Next.js</li>
-												<li>• Tailwind CSS</li>
-												<li>• Redux Toolkit</li>
-												<li>• Axios</li>
-											</ul>
-										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Integrations & Analytics</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Freshchat</li>
-												<li>• Smartlook Client</li>
-												<li>• Firebase</li>
-												<li>• Google Analytics</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/love2laundry.png" alt="lovetolaundry" width={500} height={200} onClick={() => { router.push('https://order.love2laundry.com/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/* ByNext */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">ByNext - Laundry & Dry Cleaning Platform (Frontend Architecture)</h3>
-										<p className="text-gray-400">
-											Led frontend architecture for ByNext&apos;s dual-platform laundry ecosystem (bynext.co & order.love2laundry.com), building a fast, responsive customer ordering experience.
-										</p>
-									</div>
+											{/* Project Title */}
+											<h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+												{project.title}
+											</h4>
 
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Angular</li>
-												<li>• Redux Toolkit</li>
-												<li>• REST APIs</li>
-											</ul>
-										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Highlights</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• 40% faster load times</li>
-												<li>• Code-splitting & lazy loading</li>
-												<li>• Dual-platform service portal</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/bynext.png" alt="ByNext" width={500} height={200} onClick={() => { router.push('https://bynext.co/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/* VideoGen - AI Video Factory */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">VideoGen - AI Video Factory</h3>
-										<p className="text-gray-400">
-											A full-stack platform automating end-to-end short-form video creation — from AI-generated scripts and images to rendered videos with captions and voiceover. Integrates AI content pipelines (Perchance for text/images, Edge TTS for multi-language narration) with karaoke-style captions, custom transitions, and film grain effects via an FFmpeg rendering engine.
-										</p>
-									</div>
+											{/* Problem / Challenge */}
+											{project.challenge && (
+												<div>
+													<span className="text-xs font-semibold text-gray-300 uppercase tracking-wide block mb-1">
+														Problem / Challenge
+													</span>
+													<p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+														{project.challenge}
+													</p>
+												</div>
+											)}
 
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• React 18</li>
-												<li>• Zustand</li>
-												<li>• Axios</li>
-												<li>• Tailwind CSS v4</li>
-											</ul>
-										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Backend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Python (FastAPI)</li>
-												<li>• FFmpeg</li>
-												<li>• Edge TTS / Kokoro TTS</li>
-												<li>• Playwright</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center">
-									<Image src="/videogen.png" alt="VideoGen" width={500} height={200} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/*  Resumetry */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">Resumetry - Resume Builder</h3>
-										<p className="text-gray-400">
-											Resumetry is a resume builder that allows users to create a professional resume in minutes and share it with potential employers.
-										</p>
-									</div>
+											{/* What I Built & My Role */}
+											<div>
+												<span className="text-xs font-semibold text-blue-400 uppercase tracking-wide block mb-1">
+													What I Built & My Role
+												</span>
+												<p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-1.5">
+													{project.whatIBuilt}
+												</p>
+												{project.roleContribution && (
+													<p className="text-xs text-gray-400 italic">
+														<span className="font-medium text-gray-300 not-italic">Scope:</span> {project.roleContribution}
+													</p>
+												)}
+											</div>
 
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Next.js</li>
-												<li>• React.js</li>
-												<li>• React Query</li>
-												<li>• Tailwind CSS</li>
-												<li>• Zustand</li>
-												<li>• Zod</li>
-											</ul>
-										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Backend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Node.js</li>
-												<li>• Express.js</li>
-												<li>• MongoDB</li>
-												<li>• Mongoose</li>
-												<li>• Zod</li>
-												<li>• Cloudinary</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/resumetry-buildet.png" alt="resumetry" width={500} height={200} onClick={() => { router.push('https://resumetry-fe-next15.vercel.app/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/* WireframeToCode */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">WireframeToCode - AI Wireframe-to-Code Converter</h3>
-										<p className="text-gray-400">
-											WireframeToCode is an AI-powered app that converts wireframe images into
-											clean React (JSX) and Tailwind CSS code, built with Next.js 15 App Router to
-											streamline UI development.
+											{/* Result / Business Impact */}
+											<div className="bg-gray-950/60 rounded-lg p-3.5 border border-gray-800/80">
+												<span className="text-xs font-semibold text-emerald-400 uppercase tracking-wide flex items-center gap-1.5 mb-1">
+													<span>✓</span> Result & Impact
+												</span>
+												<p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed">
+													{project.resultImpact}
+												</p>
+											</div>
 
-										</p>
-									</div>
+											{/* Tech Stack Pills */}
+											<div>
+												<span className="text-xs font-semibold text-gray-400 uppercase tracking-wide block mb-2">
+													Technologies
+												</span>
+												<div className="flex flex-wrap gap-1.5">
+													{project.techStack.frontend?.map((tech) => (
+														<span key={tech} className="px-2.5 py-1 rounded bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">
+															{tech}
+														</span>
+													))}
+													{project.techStack.backend?.map((tech) => (
+														<span key={tech} className="px-2.5 py-1 rounded bg-purple-500/10 text-purple-400 text-xs font-medium border border-purple-500/20">
+															{tech}
+														</span>
+													))}
+													{project.techStack.enterpriseOrOther?.map((tech) => (
+														<span key={tech} className="px-2.5 py-1 rounded bg-teal-500/10 text-teal-400 text-xs font-medium border border-teal-500/20">
+															{tech}
+														</span>
+													))}
+												</div>
+											</div>
 
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Next.js</li>
-												<li>• Axios</li>
-												<li>• Cloudinary</li>
-												<li>• CodeSandbox</li>
-											</ul>
+											{/* Live Link Button(s) */}
+											{(project.links || project.link) && (
+												<div className="pt-2 flex flex-wrap gap-2.5">
+													{project.links ? (
+														project.links.map((l) => (
+															<a
+																key={l.url}
+																href={l.url}
+																target="_blank"
+																rel="noopener noreferrer"
+																className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white bg-gray-800 hover:bg-gray-700 px-3.5 py-2 rounded-lg border border-gray-700 hover:border-gray-600 transition-colors"
+															>
+																<span>{l.label}</span>
+																<svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+																	<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+																</svg>
+															</a>
+														))
+													) : (
+														<a
+															href={project.link}
+															target="_blank"
+															rel="noopener noreferrer"
+															className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg border border-gray-700 hover:border-gray-600 transition-colors"
+														>
+															<span>{project.linkText || 'View Live Project'}</span>
+															<svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+																<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+															</svg>
+														</a>
+													)}
+												</div>
+											)}
 										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Backend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Node.js</li>
-												<li>• NeonDB</li>
-												<li>• Drizzle-ORM</li>
-												<li>• OpenRouter for (AI Model)</li>
-											</ul>
-										</div>
-									</div>
 
-									{/* <div className="space-y-3">
-										<h4 className="text-sm font-semibold text-teal-400">Performance Metrics</h4>
-										<ul className="space-y-2 text-sm text-gray-400">
-											<li>• 1M+ Events/Minute Processing</li>
-											<li>• Sub-second Query Response</li>
-											<li>• 99.99% Data Accuracy</li>
-										</ul>
-									</div> */}
-								</div>
-
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/wireframe.png" alt="wireframe" width={500} height={200} onClick={() => { router.push('https://wireframe-to-code-zeta.vercel.app/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/* Offersjustforme */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">Offersjustforme - Affiliate Marketing Website</h3>
-										<p className="text-gray-400">
-											Offersjustforme built an affiliate-based coupon and deals platform using Next.js
-											13, with a custom React.js admin panel and a Laravel 7 backend for secure API
-											communication. Integrated a WordPress-powered blog via GraphQL for dynamic
-											content rendering.
-										</p>
-									</div>
-
-									<div className="grid grid-cols-2 gap-6">
-										<div>
-											<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Next.js for (SSR)</li>
-												<li>• React.js for (Admin Panel)</li>
-												<li>• GraphQL for (APIs)</li>
-												<li>• WordPress for (Blogs)</li>
-											</ul>
-										</div>
-										<div>
-											<h4 className="text-sm font-semibold text-purple-400 mb-3">Backend Tech Stack</h4>
-											<ul className="space-y-2 text-sm text-gray-400">
-												<li>• Laravel 7 for (APIs)</li>
-												<li>• MySQL for (Database)</li>
-												<li>• Secure APIs communication</li>
-												<li>• 300ms Average API Response Time</li>
-											</ul>
+										{/* Right Media / Preview Area (5 cols on lg) */}
+										<div className="lg:col-span-5 flex flex-col justify-center items-center">
+											<div className="w-full bg-black/40 rounded-xl overflow-hidden border border-gray-800 p-2 sm:p-3 relative group">
+												<div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gray-950 flex items-center justify-center">
+													<Image
+														src={project.image}
+														alt={project.title}
+														fill
+														sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+														className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+													/>
+												</div>
+												{(project.links?.[0]?.url || project.link) && (
+													<a
+														href={project.links?.[0]?.url || project.link}
+														target="_blank"
+														rel="noopener noreferrer"
+														className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"
+													>
+														<span className="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold shadow-lg">
+															Open Live Demo ↗
+														</span>
+													</a>
+												)}
+											</div>
 										</div>
 									</div>
 								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/offersjustforme.png" alt="Offersjustforme" width={500} height={200} onClick={() => { router.push('https://offersjustforme.netlify.app/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					{/* WDC */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800"
-					>
-						<div className="p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-								<div className="space-y-6">
-									<div>
-										<h3 className="text-2xl font-bold mb-4">WDC Website Design Company (Freelance UI Design)</h3>
-										<p className="text-gray-400">
-											Freelance UI design project for a web design agency - a modern, animated marketing site built to showcase their services.
-										</p>
-									</div>
-
-									<div>
-										<h4 className="text-sm font-semibold text-blue-400 mb-3">Frontend Tech Stack</h4>
-										<ul className="space-y-2 text-sm text-gray-400">
-											<li>• HTML5</li>
-											<li>• CSS3</li>
-											<li>• JavaScript</li>
-										</ul>
-									</div>
-								</div>
-								<div className="bg-black/30 rounded-xl flex justify-center cursor-pointer">
-									<Image src="/wdc.png" alt="WDC Website Design Company" width={500} height={200} onClick={() => { router.push('https://wdc123.netlify.app/') }} />
-								</div>
-							</div>
-						</div>
-					</motion.div>
-					</div>
+							</motion.article>
+						))}
+					</AnimatePresence>
+				</div>
 			</div>
 		</section>
 	);

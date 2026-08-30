@@ -14,45 +14,37 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://hamza-portfolio-blue.vercel.app'),
-	title: 'Hamza Pervaiz - Full Stack Software Engineer',
+	title: 'Hamza Pervaiz | Full Stack Software Engineer | React, Next.js, Node.js & Odoo',
 	description:
-		'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions. Proven track record of building production apps serving 50K+ users and delivering custom Odoo modules that automate business workflows.',
+		'Full Stack Software Engineer with 5+ years of experience building high-performance web applications, SaaS products, real-time fleet systems, and custom Odoo ERP solutions.',
 	keywords: [
-		'Full Stack Software Engineer',
-		'Software Engineer',
-		'Frontend Development',
-		'Backend Development',
-		'React',
-		'Next.js',
-		'Angular',
-		'React Native',
-		'Node.js',
-		'Python',
-		'Odoo',
-		'Enterprise ERP',
-		'TypeScript',
-		'Database Design',
-		'API Development',
-		'Cloud Solutions',
-		'DevOps',
-		'System Architecture',
-		'Web Development',
 		'Hamza Pervaiz',
+		'Full Stack Software Engineer',
+		'Senior Frontend Developer',
+		'React.js Developer',
+		'Next.js Developer',
+		'Node.js Developer',
+		'React Native Developer',
+		'Odoo Developer',
+		'Python Developer',
+		'TypeScript',
+		'SaaS Development',
+		'Business Automation',
 	],
-	authors: [{ name: 'Hamza Pervaiz' }],
+	authors: [{ name: 'Hamza Pervaiz', url: 'https://hamza-portfolio-blue.vercel.app' }],
 	creator: 'Hamza Pervaiz',
 	openGraph: {
-		title: 'Hamza Pervaiz - Full Stack Software Engineer Portfolio',
+		title: 'Hamza Pervaiz | Full Stack Software Engineer',
 		description:
-			'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions. Explore my projects and technical expertise across the entire development stack.',
+			'5+ years building production applications serving 50K+ users, scalable SaaS MVPs, real-time fleet systems, and custom Odoo ERP modules.',
 		url: 'https://hamza-portfolio-blue.vercel.app/',
-		siteName: 'Hamza Pervaiz - Portfolio',
+		siteName: 'Hamza Pervaiz Portfolio',
 		images: [
 			{
 				url: '/og-image.png',
 				width: 1200,
 				height: 630,
-				alt: 'Hamza Pervaiz - Full Stack Software Engineer Portfolio',
+				alt: 'Hamza Pervaiz - Full Stack Software Engineer',
 			},
 		],
 		locale: 'en_US',
@@ -60,9 +52,9 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'Hamza Pervaiz - Full Stack Software Engineer',
+		title: 'Hamza Pervaiz | Full Stack Software Engineer',
 		description:
-			'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions.',
+			'5+ years building production web apps, mobile systems, and custom Odoo ERP workflows. React, Next.js, Node.js, Python.',
 		images: ['/og-image.png'],
 	},
 	robots: {
@@ -78,6 +70,32 @@ export const metadata: Metadata = {
 	},
 };
 
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Hamza Pervaiz',
+	jobTitle: 'Full Stack Software Engineer',
+	url: 'https://hamza-portfolio-blue.vercel.app',
+	sameAs: [
+		'https://github.com/Hamza-Bhai',
+		'https://www.linkedin.com/in/hamzapervaiz-dev',
+	],
+	knowsAbout: [
+		'React.js',
+		'Next.js',
+		'Node.js',
+		'TypeScript',
+		'React Native',
+		'Python',
+		'Odoo ERP',
+		'SaaS Development',
+		'Business Automation',
+		'RESTful APIs',
+	],
+	description:
+		'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions.',
+};
+
 export default function RootLayout({
 	children,
 }: Readonly<{
@@ -85,7 +103,15 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en">
-			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+			<head>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+				/>
+			</head>
+			<body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}>
+				{children}
+			</body>
 		</html>
 	);
 }
