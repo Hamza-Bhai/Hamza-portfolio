@@ -39,13 +39,12 @@ export async function POST(request: Request) {
 					Accept: 'application/json',
 				},
 				body: JSON.stringify({
-					access_key: accessKey,
+					access_key: accessKey.trim(),
+					name: name.trim(),
+					email: email.trim(),
 					subject: `[Portfolio Inquiry] ${intentLabel} from ${name}`,
-					from_name: `${name} (via Hamza Portfolio)`,
-					to_email: 'Hamzapervaiz276@gmail.com',
-					name: name,
-					email: email,
-					message: `Inquiry Type: ${intentLabel}\nSender Name: ${name}\nSender Email: ${email}\n\nProject / Job Details:\n${details}`,
+					from_name: `${name} (Portfolio Inquiry)`,
+					message: `Inquiry Type: ${intentLabel}\nName: ${name}\nEmail: ${email}\n\nMessage:\n${details}`,
 				}),
 			});
 
@@ -54,18 +53,27 @@ export async function POST(request: Request) {
 			if (data.success) {
 				return NextResponse.json({
 					success: true,
-					message: 'Your message has been sent directly to Hamza!',
+					message: 'Your message has been sent successfully!',
 				});
 			} else {
-				console.error('Web3Forms submission failed:', data);
+				console.error('Web3Forms returned failure:', data);
+				return NextResponse.json(
+					{ success: false, error: data.message || 'Failed to deliver message via provider.' },
+					{ status: 400 }
+				);
 			}
 		}
 
-		// If access key is not set yet or external service unavailable, return success with email notice
-		return NextResponse.json({
-			success: true,
-			message: 'Your message has been recorded. You can also reach out directly to Hamzapervaiz276@gmail.com.',
-		});
+		if (!accessKey) {
+			console.error('WEB3FORMS_ACCESS_KEY environment variable is not defined.');
+			return NextResponse.json(
+				{
+					success: false,
+					error: 'Email service configuration missing. Please ensure WEB3FORMS_ACCESS_KEY is set in Vercel and redeployed.',
+				},
+				{ status: 500 }
+			);
+		}
 	} catch (error) {
 		console.error('Contact API error:', error);
 		return NextResponse.json(
