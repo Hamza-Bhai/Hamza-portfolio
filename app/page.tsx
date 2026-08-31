@@ -9,7 +9,7 @@ import ContactSection from './components/ContactSection';
 
 export default function FullStackPortfolio() {
 	return (
-		<div className="min-h-screen bg-gradient-to-b from-gray-950 to-black text-white selection:bg-blue-600 selection:text-white">
+		<div className="min-h-screen overflow-x-hidden bg-gradient-to-b from-gray-950 to-black text-white selection:bg-blue-600 selection:text-white">
 			<Navbar />
 			<main>
 				<HeroSection />

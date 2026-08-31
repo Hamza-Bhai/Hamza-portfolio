@@ -150,16 +150,16 @@ export default function HeroSection() {
 					{/* Primary Call-to-Action Buttons */}
 					<div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
 						<a
-							href="#projects"
+							href="#contact"
 							className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium text-sm text-white bg-gradient-to-r from-blue-500 via-purple-500 to-teal-500 hover:opacity-95 transition-opacity shadow-lg shadow-blue-500/10 text-center"
 						>
-							View My Work
+							Let&apos;s Work Together
 						</a>
 						<a
-							href="#contact"
+							href="#projects"
 							className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium text-sm text-gray-200 bg-gray-900 border border-gray-700 hover:bg-gray-800 hover:text-white transition-colors text-center"
 						>
-							Let&apos;s Work Together
+							View My Work
 						</a>
 					</div>
 

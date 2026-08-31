@@ -38,7 +38,7 @@ const projects: Project[] = [
 		id: 'tms-fleet',
 		title: 'TMS — Truck Management System & Driver App',
 		category: 'professional',
-		categoryLabel: 'Professional — InfraNext',
+		categoryLabel: 'Professional / Company Project — InfraNext',
 		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
 		image: '/laptop.jpg',
 		link: 'https://app.infratms.com/sign-in',
@@ -47,9 +47,9 @@ const projects: Project[] = [
 		challenge:
 			'Logistics dispatchers and drivers suffered from fragmented communication, manual paper trip logs, and a lack of real-time operational status updates during freight operations.',
 		whatIBuilt:
-			'Architected a Next.js dispatching and fleet management web application with telemetry dashboards, and built a dedicated React Native Android Driver mobile application from scratch for real-time trip execution.',
+			'Developed the Next.js dispatching and fleet management web application with telemetry dashboards, and built the dedicated React Native Android Driver mobile application from scratch for real-time trip execution.',
 		roleContribution:
-			'Full Stack Engineer leading the web frontend architecture, dispatch dashboards, and the React Native driver app, while integrating with backend REST APIs.',
+			'Full Stack Engineer (Frontend & Mobile Lead) — led the Next.js web application architecture, dispatch dashboards, and the React Native driver app, collaborating with backend engineers for REST API integrations.',
 		resultImpact:
 			'Delivered end-to-end trip status visibility, paperless driver workflows, and synchronized field operations with live dispatch dashboards.',
 		techStack: {
@@ -62,7 +62,7 @@ const projects: Project[] = [
 		id: 'trex-odoo',
 		title: 'T-Rex WaterTrucks — Enterprise eCommerce & Odoo ERP',
 		category: 'professional',
-		categoryLabel: 'Professional — InfraNext',
+		categoryLabel: 'Professional / Company Project — InfraNext',
 		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
 		image: '/trex.png',
 		link: 'https://www.trexwatertrucks.com.au/',
@@ -73,9 +73,9 @@ const projects: Project[] = [
 		whatIBuilt:
 			'Developed an enterprise eCommerce platform on Odoo.sh, authoring 3 custom Python modules: Viva Wallet payment gateway integration, dynamic Instagram post fetcher, and an automated invoice generator.',
 		roleContribution:
-			'Full Stack Engineer responsible for Odoo.sh eCommerce deployment, custom Python module engineering, ERP workflow customization, and payment integration.',
+			'Full Stack Engineer (eCommerce & Odoo Modules) — responsible for Odoo.sh eCommerce deployment, custom Python module engineering, ERP workflow customization, and payment integration within the engineering team.',
 		resultImpact:
-			'Automated the entire order-to-invoice lifecycle, enabled seamless online customer payments, and embedded live social proof directly into the storefront.',
+			'Automated the order-to-invoice lifecycle, enabled seamless online customer payments, and embedded live social proof directly into the storefront.',
 		techStack: {
 			frontend: ['Odoo eCommerce', 'XML Views', 'Custom QWeb Templates'],
 			backend: ['Python', 'PostgreSQL', 'Odoo.sh Environment'],
@@ -86,7 +86,7 @@ const projects: Project[] = [
 		id: 'bynext-love2laundry',
 		title: 'ByNext & Love2Laundry — Multi-City Platform Ecosystem',
 		category: 'professional',
-		categoryLabel: 'Professional — Brandigo',
+		categoryLabel: 'Professional / Company Project — Brandigo',
 		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
 		image: '/bynext.png',
 		links: [
@@ -95,11 +95,11 @@ const projects: Project[] = [
 		],
 		isCaseStudy: true,
 		challenge:
-			'Legacy laundry ordering systems faced high checkout friction and performance bottlenecks when handling multi-city laundry and dry-cleaning services across US and UK markets.',
+			'Legacy laundry ordering systems faced checkout friction and performance bottlenecks when handling multi-city laundry and dry-cleaning services across US and UK markets.',
 		whatIBuilt:
-			'Re-engineered frontend architecture for the dual-platform laundry ecosystem: built the customer ordering platform (order.love2laundry.com) using Next.js and the service portal using Angular.',
+			'Re-engineered frontend architecture for the dual-platform laundry ecosystem: built the customer ordering platform (order.love2laundry.com) using Next.js and the service portal (bynext.co) using Angular.',
 		roleContribution:
-			'Lead Frontend Developer heading frontend architecture, state management with Redux Toolkit, REST API integrations, performance tuning, and mentoring junior developers.',
+			'Lead Frontend Developer — headed frontend architecture, state management with Redux Toolkit, REST API integrations, performance tuning, and mentored junior developers across cross-functional sprints.',
 		resultImpact:
 			'Boosted web performance by 40% through code-splitting, lazy loading, and optimized state management; supported platforms serving 50K+ active users.',
 		techStack: {
@@ -109,10 +109,57 @@ const projects: Project[] = [
 		},
 	},
 	{
+		id: 'wdc-agency',
+		title: 'WDC — Website Design Company Showcase',
+		category: 'freelance',
+		categoryLabel: 'Freelance / Client Project',
+		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		image: '/wdc.png',
+		link: 'https://wdc123.netlify.app/',
+		linkText: 'Visit Live Site',
+		isCaseStudy: true,
+		challenge:
+			'A digital web agency required a clean, modern, and animated portfolio website to showcase their service tiers and attract international clients.',
+		whatIBuilt:
+			'Designed and developed a responsive, lightweight marketing website featuring interactive components, service breakdowns, and lead capture touchpoints.',
+		roleContribution:
+			'Freelance Frontend Developer & UI Designer — independently delivered complete design, code, responsive layout, micro-interactions, and production deployment.',
+		resultImpact:
+			'Delivered an interactive, high-performance agency website that elevated brand credibility and client inquiries.',
+		techStack: {
+			frontend: ['HTML5', 'CSS3 / Modern Layouts', 'Vanilla JavaScript'],
+			backend: ['Static hosting / Netlify deployment'],
+			enterpriseOrOther: ['Micro-animations', 'Cross-browser compatibility', 'Lead capture UX'],
+		},
+	},
+	{
+		id: 'offersjustforme',
+		title: 'OffersJustForMe — Deals & Coupon Platform',
+		category: 'freelance',
+		categoryLabel: 'Freelance / Client Project',
+		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		image: '/offersjustforme.png',
+		link: 'https://offersjustforme.netlify.app/',
+		linkText: 'View Live Site',
+		challenge:
+			'High-volume affiliate marketing platform needed high-speed page loading for SEO deal rankings combined with a private management panel and dynamic blog publishing.',
+		whatIBuilt:
+			'Built the consumer deals platform using Next.js Server-Side Rendering (SSR), created a dedicated React.js admin portal, and integrated a Laravel backend with a WordPress blog via GraphQL.',
+		roleContribution:
+			'Full Stack Engineer (Client Delivery) — engineered the Next.js SSR frontend, React admin dashboard, and GraphQL blog integration.',
+		resultImpact:
+			'Achieved sub-second dynamic page loads, seamless CMS synchronization, and SEO-ready server-rendered deal discovery pages.',
+		techStack: {
+			frontend: ['Next.js (SSR)', 'React.js Admin Panel', 'Tailwind CSS'],
+			backend: ['Laravel (APIs)', 'MySQL Database', 'GraphQL APIs'],
+			enterpriseOrOther: ['WordPress Headless Blog', 'High-speed API caching'],
+		},
+	},
+	{
 		id: 'videogen',
 		title: 'VideoGen — AI Video Factory',
 		category: 'personal',
-		categoryLabel: 'Personal / Full-Stack Product',
+		categoryLabel: 'Personal Project',
 		badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
 		image: '/videogen.png',
 		isCaseStudy: true,
@@ -121,7 +168,7 @@ const projects: Project[] = [
 		whatIBuilt:
 			'Engineered an automated end-to-end video factory: React 18 & Zustand frontend communicating with a Python FastAPI backend that renders MP4s via FFmpeg with synchronized karaoke captions, transitions, and Edge TTS narration.',
 		roleContribution:
-			'Sole creator & architect — built the frontend UI, FastAPI backend orchestrator, AI prompt pipeline, and the FFmpeg media rendering engine.',
+			'Sole Creator & Architect — designed and built the frontend UI, FastAPI backend orchestrator, AI prompt pipeline, and the FFmpeg media rendering engine.',
 		resultImpact:
 			'Automated full-scale short-form video production from text prompt to rendered MP4 with synchronized subtitles in just minutes.',
 		techStack: {
@@ -134,7 +181,7 @@ const projects: Project[] = [
 		id: 'wireframe-to-code',
 		title: 'WireframeToCode — AI Wireframe-to-Code Converter',
 		category: 'personal',
-		categoryLabel: 'Personal / AI Tool',
+		categoryLabel: 'Personal Project',
 		badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
 		image: '/wireframe.png',
 		link: 'https://wireframe-to-code-zeta.vercel.app/',
@@ -144,7 +191,7 @@ const projects: Project[] = [
 		whatIBuilt:
 			'An AI-powered web tool built with Next.js 15 App Router that takes wireframe screenshots and produces production-ready React (JSX) and Tailwind CSS components.',
 		roleContribution:
-			'Sole architect — integrated Next.js 15, NeonDB with Drizzle ORM, Cloudinary image upload, and OpenRouter AI vision models.',
+			'Sole Creator & Architect — integrated Next.js 15, NeonDB with Drizzle ORM, Cloudinary image upload, and OpenRouter AI vision models.',
 		resultImpact:
 			'Significantly cuts UI setup time by generating structured, styled React components directly from visual wireframes.',
 		techStack: {
@@ -157,7 +204,7 @@ const projects: Project[] = [
 		id: 'resumetry',
 		title: 'Resumetry — Real-Time Resume Builder',
 		category: 'personal',
-		categoryLabel: 'Personal / Full-Stack SaaS',
+		categoryLabel: 'Personal Project',
 		badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
 		image: '/resumetry-buildet.png',
 		link: 'https://resumetry-fe-next15.vercel.app/',
@@ -167,59 +214,13 @@ const projects: Project[] = [
 		whatIBuilt:
 			'A full-stack resume builder allowing users to create professional, ATS-optimized resumes with real-time live preview, modular section editing, and Cloudinary asset management.',
 		roleContribution:
-			'Sole creator — built the Next.js frontend with TanStack Query and Zustand, and implemented the Node.js/Express backend with MongoDB and Zod validation.',
+			'Sole Creator & Architect — built the Next.js frontend with TanStack Query and Zustand, and implemented the Node.js/Express backend with MongoDB and Zod validation.',
 		resultImpact:
-			'Delivered an intuitive, responsive resume creation tool with instant client-side preview and reliable schema validation.',
+			'Delivered an intuitive, responsive resume creation tool with instant client-side preview, schema validation, and PDF export.',
 		techStack: {
 			frontend: ['Next.js', 'React Query', 'Zustand', 'Tailwind CSS'],
 			backend: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose'],
 			enterpriseOrOther: ['Zod Schema Validation', 'Cloudinary Media'],
-		},
-	},
-	{
-		id: 'offersjustforme',
-		title: 'OffersJustForMe — Deals & Coupon Platform',
-		category: 'professional',
-		categoryLabel: 'Professional — Client Project',
-		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
-		image: '/offersjustforme.png',
-		link: 'https://offersjustforme.netlify.app/',
-		linkText: 'View Live Site',
-		challenge:
-			'High-volume affiliate marketing platform needed high-speed page loading for SEO deal rankings combined with a private management panel and dynamic blog publishing.',
-		whatIBuilt:
-			'Built the consumer deals platform using Next.js 13 Server-Side Rendering (SSR), created a dedicated React.js admin portal, and integrated a Laravel 7 backend with a WordPress blog via GraphQL.',
-		roleContribution:
-			'Full Stack Engineer responsible for Next.js SSR implementation, React admin dashboard, and GraphQL blog integration.',
-		resultImpact:
-			'Achieved rapid 300ms average API response times and SEO-ready server-rendered deal discovery pages.',
-		techStack: {
-			frontend: ['Next.js (SSR)', 'React.js Admin Panel', 'Tailwind CSS'],
-			backend: ['Laravel 7 (APIs)', 'MySQL Database', 'GraphQL APIs'],
-			enterpriseOrOther: ['WordPress Headless Blog', 'High-speed API caching'],
-		},
-	},
-	{
-		id: 'wdc-agency',
-		title: 'WDC — Website Design Company Showcase',
-		category: 'freelance',
-		categoryLabel: 'Freelance Project',
-		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
-		image: '/wdc.png',
-		link: 'https://wdc123.netlify.app/',
-		linkText: 'Visit Live Site',
-		challenge:
-			'A digital web agency required a clean, modern, and animated portfolio website to showcase their service tiers and attract international clients.',
-		whatIBuilt:
-			'Designed and developed a responsive, lightweight marketing website featuring interactive components, service breakdowns, and lead capture touchpoints.',
-		roleContribution:
-			'Freelance Frontend Developer & UI Designer — delivered complete design, code, responsive layout, and cross-browser testing.',
-		resultImpact:
-			'Delivered an interactive, high-performance agency website that elevated brand credibility and client inquiries.',
-		techStack: {
-			frontend: ['HTML5', 'CSS3 / Modern Layouts', 'Vanilla JavaScript'],
-			backend: ['Static hosting / Netlify deployment'],
-			enterpriseOrOther: ['Micro-animations', 'Cross-browser compatibility'],
 		},
 	},
 ];
@@ -250,7 +251,7 @@ export default function ProjectsSection() {
 						Projects & Proven Results
 					</h3>
 					<p className="text-gray-400 text-sm sm:text-base">
-						A curated selection of enterprise platforms, SaaS products, mobile applications, and custom business automation tools.
+						A curated selection of professional company systems, freelance client platforms, and standalone full-stack SaaS products.
 					</p>
 				</motion.div>
 
@@ -258,9 +259,9 @@ export default function ProjectsSection() {
 				<div className="flex flex-wrap justify-center items-center gap-2 mb-12">
 					{[
 						{ key: 'all', label: 'All Projects' },
-						{ key: 'professional', label: 'Professional Work' },
-						{ key: 'freelance', label: 'Freelance' },
-						{ key: 'personal', label: 'Personal & SaaS Products' },
+						{ key: 'professional', label: 'Professional / Company' },
+						{ key: 'freelance', label: 'Freelance / Client' },
+						{ key: 'personal', label: 'Personal / SaaS' },
 					].map((tab) => {
 						const isSelected = activeFilter === tab.key;
 						return (
@@ -325,18 +326,23 @@ export default function ProjectsSection() {
 												</div>
 											)}
 
-											{/* What I Built & My Role */}
+											{/* Solution & Technical Implementation */}
 											<div>
 												<span className="text-xs font-semibold text-blue-400 uppercase tracking-wide block mb-1">
-													What I Built & My Role
+													Solution & Technical Implementation
 												</span>
-												<p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-1.5">
+												<p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-2.5">
 													{project.whatIBuilt}
 												</p>
 												{project.roleContribution && (
-													<p className="text-xs text-gray-400 italic">
-														<span className="font-medium text-gray-300 not-italic">Scope:</span> {project.roleContribution}
-													</p>
+													<div className="bg-blue-950/30 rounded-lg p-2.5 border border-blue-500/20">
+														<span className="text-[11px] font-semibold text-blue-400 uppercase tracking-wider block mb-0.5">
+															My Role & Contribution
+														</span>
+														<p className="text-xs text-gray-300 leading-relaxed">
+															{project.roleContribution}
+														</p>
+													</div>
 												)}
 											</div>
 

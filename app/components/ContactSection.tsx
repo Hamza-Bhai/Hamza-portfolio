@@ -352,9 +352,19 @@ export default function ContactSection() {
 								<motion.div
 									initial={{ opacity: 0, y: 10 }}
 									animate={{ opacity: 1, y: 0 }}
-									className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs text-center"
+									className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs space-y-2 text-center"
 								>
-									{errorMessage}
+									<p>{errorMessage}</p>
+									<div>
+										<a
+											href={`mailto:Hamzapervaiz276@gmail.com?subject=${encodeURIComponent(
+												`[Portfolio Inquiry] ${intent === 'project' ? 'New Project Inquiry' : 'Job Opportunity'} from ${name || 'Portfolio Visitor'}`
+											)}&body=${encodeURIComponent(details || '')}`}
+											className="inline-block px-3 py-1.5 rounded bg-rose-500/20 hover:bg-rose-500/30 text-white font-medium border border-rose-500/40 transition-colors"
+										>
+											Open in Email Client ✉
+										</a>
+									</div>
 								</motion.div>
 							)}
 						</form>
