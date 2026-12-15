@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 /resume
+# Local notes for Claude (personal career context)
+CLAUDE.md
+
+# Personal planner (local only)
+personal/
