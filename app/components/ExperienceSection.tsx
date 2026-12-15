@@ -4,12 +4,25 @@ import { motion } from 'framer-motion';
 
 const experiences = [
 	{
+		company: 'Self-employed (Open Source)',
+		role: 'Independent Software Developer',
+		duration: 'Oct 2026 - Present',
+		location: 'Remote',
+		points: [
+			'Built JhatPat, an offline WiFi file-sharing app: a Go server for Windows, macOS and Linux plus a native Android app in Kotlin and Jetpack Compose, with QR/PIN pairing, host approval and resumable large-file transfers.',
+			'Built Raftaaro, a free download manager for Windows (Electron, TypeScript, yt-dlp) and Android (Kotlin, Jetpack Compose), with multi-part parallel downloads and pause/resume.',
+			'Set up CI with automated tests and signed releases on GitHub Actions; available for freelance and contract work.',
+		],
+		coreTech: ['Go', 'Kotlin', 'Jetpack Compose', 'Electron', 'TypeScript', 'GitHub Actions'],
+		color: 'teal',
+	},
+	{
 		company: 'InfraNext',
 		role: 'Full Stack Software Engineer',
-		duration: 'Aug 2025 - Present',
+		duration: 'Aug 2025 - Oct 2026',
 		location: 'Full-time',
 		points: [
-			'Architected a Next.js Truck Management System (TMS) featuring fleet management, trip tracking, and operational dashboards.',
+			'Architected a Next.js Truck Management System (TMS) managing a fleet of 20+ trucks, with trip tracking and operational dashboards.',
 			'Built a React Native Android Driver App from scratch for real-time field operations and API synchronization.',
 			'Developed an Odoo enterprise eCommerce site, engineering 3 custom Odoo modules (Instagram Fetcher, Viva Wallet, Invoice Generator) to automate and extend ERP workflows.',
 		],
@@ -119,7 +132,7 @@ export default function ExperienceSection() {
 						Work Experience
 					</h3>
 					<p className="text-gray-400 text-sm sm:text-base">
-						5+ years of software engineering progression across enterprise platforms, high-scale startups, and product development teams.
+						6+ years of software engineering progression across enterprise platforms, high-scale startups, and product development teams.
 					</p>
 				</motion.div>
 

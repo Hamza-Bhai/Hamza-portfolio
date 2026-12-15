@@ -17,7 +17,7 @@ interface Project {
 	category: 'professional' | 'freelance' | 'personal';
 	categoryLabel: string;
 	badgeColor: string;
-	image: string;
+	image?: string;
 	link?: string;
 	linkText?: string;
 	links?: ProjectLink[];
@@ -47,7 +47,7 @@ const projects: Project[] = [
 		challenge:
 			'Logistics dispatchers and drivers suffered from fragmented communication, manual paper trip logs, and a lack of real-time operational status updates during freight operations.',
 		whatIBuilt:
-			'Developed the Next.js dispatching and fleet management web application with telemetry dashboards, and built the dedicated React Native Android Driver mobile application from scratch for real-time trip execution.',
+			'Developed the Next.js dispatching and fleet management web application for a fleet of 20+ trucks, with telemetry dashboards, and built the dedicated React Native Android Driver mobile application from scratch for real-time trip execution.',
 		roleContribution:
 			'Full Stack Engineer (Frontend & Mobile Lead) — led the Next.js web application architecture, dispatch dashboards, and the React Native driver app, collaborating with backend engineers for REST API integrations.',
 		resultImpact:
@@ -153,6 +153,52 @@ const projects: Project[] = [
 			frontend: ['Next.js (SSR)', 'React.js Admin Panel', 'Tailwind CSS'],
 			backend: ['Laravel (APIs)', 'MySQL Database', 'GraphQL APIs'],
 			enterpriseOrOther: ['WordPress Headless Blog', 'High-speed API caching'],
+		},
+	},
+	{
+		id: 'jhatpat',
+		title: 'JhatPat — Offline WiFi File Sharing',
+		category: 'personal',
+		categoryLabel: 'Open Source Project',
+		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		link: 'https://github.com/Hamza-Bhai/jhatpat',
+		linkText: 'View on GitHub',
+		challenge:
+			'Moving a big video or folder between a phone and a laptop usually needs mobile data, a cable, or uploading to the cloud first.',
+		whatIBuilt:
+			'A private file server that runs on a laptop (Windows, macOS, Linux) or an Android phone. Others scan a QR code or enter a PIN in their browser and send photos, videos, folders, text and links both ways, with nothing to install and no internet, cloud or account.',
+		roleContribution:
+			'Sole Creator — built the Go server with an embedded web UI, the native Android app in Kotlin and Jetpack Compose (hotspot, Share to JhatPat, save to Gallery), host approval and rate-limited PINs, and a "Network Doctor" that explains connection problems.',
+		resultImpact:
+			'Streams large files without loading them into RAM, resumes interrupted uploads, and ships signed releases through CI with automated tests on GitHub Actions. Open source (MIT).',
+		techStack: {
+			frontend: ['Embedded Web UI', 'Jetpack Compose'],
+			backend: ['Go', 'Kotlin (Android)'],
+			enterpriseOrOther: ['GitHub Actions CI', 'QR / PIN Pairing', 'Resumable Uploads'],
+		},
+	},
+	{
+		id: 'raftaaro',
+		title: 'Raftaaro — Download Manager (Windows & Android)',
+		category: 'personal',
+		categoryLabel: 'Open Source Project',
+		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		links: [
+			{ label: 'Android on GitHub', url: 'https://github.com/Hamza-Bhai/Raftaaro-Android' },
+			{ label: 'More on GitHub', url: 'https://github.com/Hamza-Bhai' },
+		],
+		challenge:
+			'Free download managers are often slow, full of ads, or lock features like video downloads behind paid upgrades.',
+		whatIBuilt:
+			'A free download manager for Windows and Android that splits files into up to 16 parts for parallel downloads, pauses and resumes, and saves videos and audio from YouTube, Instagram, Facebook and TikTok in the real available qualities.',
+		roleContribution:
+			'Sole Creator — built the Windows app with Electron, TypeScript and yt-dlp plus a Chrome extension, and the Android app in Kotlin and Jetpack Compose with Share-to-download support.',
+		resultImpact:
+			'No ads, no tracking and no account; handles playlists and channels, and resumes after a dropped connection or a phone restart.',
+		techStack: {
+			frontend: ['Electron', 'TypeScript', 'Jetpack Compose'],
+			backend: ['yt-dlp', 'Kotlin (Android)'],
+			enterpriseOrOther: ['Chrome Extension', 'Multi-part Downloads'],
 		},
 	},
 	{
@@ -419,13 +465,22 @@ export default function ProjectsSection() {
 										<div className="lg:col-span-5 flex flex-col justify-center items-center">
 											<div className="w-full bg-black/40 rounded-xl overflow-hidden border border-gray-800 p-2 sm:p-3 relative group">
 												<div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gray-950 flex items-center justify-center">
-													<Image
-														src={project.image}
-														alt={project.title}
-														fill
-														sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-														className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-													/>
+													{project.image ? (
+														<Image
+															src={project.image}
+															alt={project.title}
+															fill
+															sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+															className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+														/>
+													) : (
+														<div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-blue-950/60 via-gray-950 to-purple-950/60 p-6 text-center">
+															<span className="text-2xl sm:text-3xl font-bold text-white">
+																{project.title.split(' — ')[0]}
+															</span>
+															<span className="text-xs sm:text-sm text-gray-400">Open source · GitHub</span>
+														</div>
+													)}
 												</div>
 												{(project.links?.[0]?.url || project.link) && (
 													<a

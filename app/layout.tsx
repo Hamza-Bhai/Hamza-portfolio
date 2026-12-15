@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 	metadataBase: new URL('https://hamza-portfolio-blue.vercel.app'),
 	title: 'Hamza Pervaiz | Full Stack Software Engineer | React, Next.js, Node.js & Odoo',
 	description:
-		'Full Stack Software Engineer with 5+ years of experience building high-performance web applications, SaaS products, real-time fleet systems, and custom Odoo ERP solutions.',
+		'Full Stack Software Engineer with 6+ years of experience building high-performance web applications, SaaS products, real-time fleet systems, and custom Odoo ERP solutions.',
 	keywords: [
 		'Hamza Pervaiz',
 		'Full Stack Software Engineer',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: 'Hamza Pervaiz | Full Stack Software Engineer',
 		description:
-			'5+ years building production applications serving 50K+ users, scalable SaaS MVPs, real-time fleet systems, and custom Odoo ERP modules.',
+			'6+ years building production applications serving 50K+ users, scalable SaaS MVPs, real-time fleet systems, and custom Odoo ERP modules.',
 		url: 'https://hamza-portfolio-blue.vercel.app/',
 		siteName: 'Hamza Pervaiz Portfolio',
 		images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 		card: 'summary_large_image',
 		title: 'Hamza Pervaiz | Full Stack Software Engineer',
 		description:
-			'5+ years building production web apps, mobile systems, and custom Odoo ERP workflows. React, Next.js, Node.js, Python.',
+			'6+ years building production web apps, mobile systems, and custom Odoo ERP workflows. React, Next.js, Node.js, Python.',
 		images: ['/og-image.png'],
 	},
 	robots: {
@@ -93,7 +93,7 @@ const jsonLd = {
 		'RESTful APIs',
 	],
 	description:
-		'Full Stack Software Engineer with 5+ years of experience architecting scalable web, mobile, and enterprise ERP solutions.',
+		'Full Stack Software Engineer with 6+ years of experience architecting scalable web, mobile, and enterprise ERP solutions.',
 };
 
 export default function RootLayout({
@@ -102,14 +102,14 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
 			<head>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 				/>
 			</head>
-			<body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}>
+			<body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`} suppressHydrationWarning>
 				{children}
 			</body>
 		</html>

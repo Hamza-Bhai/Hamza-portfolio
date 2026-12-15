@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 const proofMetrics = [
 	{
-		value: '5+',
+		value: '6+',
 		unit: 'Years',
 		label: 'Production Experience',
 		desc: 'Web, Mobile & Enterprise ERP',
@@ -143,7 +143,7 @@ export default function HeroSection() {
 					</div>
 
 					<p className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto">
-						5+ years building scalable web applications, real-time fleet systems, and custom Odoo ERP solutions.
+						6+ years building scalable web applications, real-time fleet systems, and custom Odoo ERP solutions.
 						I partner with growing businesses and engineering teams to build high-performance products that convert and scale.
 					</p>
 
