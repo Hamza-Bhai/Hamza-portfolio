@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
 
+const PUBLIC_ERROR_MESSAGE =
+	'Your message could not be sent right now. Please email me directly at Hamzapervaiz276@gmail.com.';
+
 export async function POST(request: Request) {
 	try {
 		let body: { name?: string; email?: string; intent?: string; details?: string };
@@ -42,13 +45,10 @@ export async function POST(request: Request) {
 			process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
 		if (!accessKey) {
+			console.error('Contact route error: WEB3FORMS_ACCESS_KEY is not configured.');
 			return NextResponse.json(
-				{
-					success: false,
-					error:
-						'WEB3FORMS_ACCESS_KEY environment variable is not configured on Vercel. Please add WEB3FORMS_ACCESS_KEY in Vercel Settings -> Environment Variables and redeploy.',
-				},
-				{ status: 400 }
+				{ success: false, error: PUBLIC_ERROR_MESSAGE },
+				{ status: 500 }
 			);
 		}
 
@@ -88,25 +88,17 @@ export async function POST(request: Request) {
 				message: 'Your message has been sent successfully!',
 			});
 		} else {
-			console.error('Web3Forms response failure:', resultData);
+			console.error('Web3Forms response failure:', response.status, resultData);
 			return NextResponse.json(
-				{
-					success: false,
-					error:
-						resultData.message ||
-						'Web3Forms was unable to process the submission. Please check your Access Key.',
-				},
-				{ status: response.status >= 400 ? response.status : 400 }
+				{ success: false, error: PUBLIC_ERROR_MESSAGE },
+				{ status: 502 }
 			);
 		}
 	} catch (err: unknown) {
 		const errorMessage = err instanceof Error ? err.message : String(err);
 		console.error('Contact route error:', errorMessage);
 		return NextResponse.json(
-			{
-				success: false,
-				error: `Server Error: ${errorMessage}`,
-			},
+			{ success: false, error: PUBLIC_ERROR_MESSAGE },
 			{ status: 500 }
 		);
 	}

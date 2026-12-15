@@ -40,7 +40,7 @@ const projects: Project[] = [
 		category: 'professional',
 		categoryLabel: 'Professional / Company Project — InfraNext',
 		badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
-		image: '/laptop.jpg',
+		image: '/tms.webp',
 		link: 'https://app.infratms.com/sign-in',
 		linkText: 'Visit Live TMS Portal',
 		isCaseStudy: true,
@@ -161,6 +161,7 @@ const projects: Project[] = [
 		category: 'personal',
 		categoryLabel: 'Open Source Project',
 		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		image: '/jhatpat.webp',
 		link: 'https://github.com/Hamza-Bhai/jhatpat',
 		linkText: 'View on GitHub',
 		challenge:
@@ -183,9 +184,10 @@ const projects: Project[] = [
 		category: 'personal',
 		categoryLabel: 'Open Source Project',
 		badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
+		image: '/raftaaro.webp',
 		links: [
 			{ label: 'Android on GitHub', url: 'https://github.com/Hamza-Bhai/Raftaaro-Android' },
-			{ label: 'More on GitHub', url: 'https://github.com/Hamza-Bhai' },
+			{ label: 'Windows on GitHub', url: 'https://github.com/Hamza-Bhai/Raftaaro-Downloader' },
 		],
 		challenge:
 			'Free download managers are often slow, full of ads, or lock features like video downloads behind paid upgrades.',
